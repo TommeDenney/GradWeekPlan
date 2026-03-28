@@ -1,0 +1,303 @@
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: #faf8f3; color: #2a2418; padding: 2rem 1rem; }
+  .page { max-width: 780px; margin: 0 auto; }
+
+  .header { text-align: center; padding: 3rem 1rem 2.5rem; position: relative; margin-bottom: 2.5rem; }
+  .header-rule { height: 2px; background: linear-gradient(to right, transparent, #c9a84c, transparent); margin-bottom: 1.5rem; }
+  .header-rule-thin { height: 1px; background: linear-gradient(to right, transparent, #c9a84c, transparent); margin-top: 1.5rem; }
+  .cap-icon { font-size: 2.4rem; display: block; margin-bottom: 0.8rem; }
+  .header h1 { font-size: 2.4rem; font-weight: 400; letter-spacing: 0.06em; color: #1a1408; }
+  .header .subtitle { font-size: 0.8rem; color: #c9a84c; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.5rem; font-family: Arial, sans-serif; }
+  .header .meta { font-size: 0.82rem; color: #888070; margin-top: 0.4rem; font-family: Arial, sans-serif; }
+  .corner { position: absolute; color: #c9a84c; font-size: 14px; opacity: 0.6; font-family: Arial, sans-serif; }
+  .corner.tl { top: 1.5rem; left: 1.5rem; }
+  .corner.tr { top: 1.5rem; right: 1.5rem; }
+  .corner.bl { bottom: 1.5rem; left: 1.5rem; }
+  .corner.br { bottom: 1.5rem; right: 1.5rem; }
+
+  .section-title { font-family: Arial, sans-serif; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: #c9a84c; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 12px; }
+  .section-title::before, .section-title::after { content: ''; flex: 1; height: 1px; }
+  .section-title::before { background: linear-gradient(to right, transparent, #e8dfc8); }
+  .section-title::after { background: linear-gradient(to left, transparent, #e8dfc8); }
+
+  .crew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem; }
+  .crew-card { background: #fff; border: 1px solid #e8dfc8; border-radius: 10px; padding: 1.25rem; }
+  .crew-card h3 { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: #c9a84c; margin-bottom: 1rem; font-family: Arial, sans-serif; }
+  .person { display: flex; align-items: center; gap: 10px; padding: 0.45rem 0; border-bottom: 1px solid #f2ebe0; }
+  .person:last-child { border-bottom: none; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: #faf3e0; border: 1px solid #d4b96a; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #a07830; font-family: Arial, sans-serif; font-weight: bold; flex-shrink: 0; }
+  .person-name { font-size: 0.88rem; color: #2a2418; }
+  .person-role { font-size: 0.73rem; color: #9a9080; font-family: Arial, sans-serif; }
+  .person-role.maybe { color: #b89040; }
+
+  .transport-card { background: #fff; border: 1px solid #e8dfc8; border-radius: 10px; padding: 1.25rem; margin-bottom: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .transport-item { text-align: center; }
+  .transport-icon { font-size: 1.4rem; margin-bottom: 0.3rem; }
+  .transport-label { font-size: 0.7rem; font-family: Arial, sans-serif; color: #c9a84c; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .transport-val { font-size: 0.8rem; color: #5a5040; }
+
+  .arrival-card { background: #fff; border: 1px solid #e8dfc8; border-radius: 10px; padding: 1.25rem; margin-bottom: 2.5rem; }
+  .arrival-row { display: grid; grid-template-columns: 1.1fr 1.6fr 1.5fr; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid #f2ebe0; font-size: 0.82rem; font-family: Arial, sans-serif; }
+  .arrival-row:last-child { border-bottom: none; }
+  .arrival-row.hdr { color: #b89040; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 0.6rem; border-bottom: 1px solid #e8dfc8; }
+  .arrival-name { color: #2a2418; }
+  .arrival-in { color: #5a8060; }
+  .arrival-out { color: #a06040; }
+
+  .day-block { margin-bottom: 2.5rem; }
+  .day-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 1.2rem; }
+  .day-label { font-size: 1.05rem; color: #1a1408; font-family: Georgia, serif; }
+  .day-date { font-size: 0.75rem; color: #b89040; font-family: Arial, sans-serif; letter-spacing: 0.1em; }
+  .day-line { flex: 1; height: 1px; background: linear-gradient(to right, #e8dfc8, transparent); }
+
+  .event-card { background: #fff; border: 1px solid #e8dfc8; border-left: 3px solid #c9a84c; border-radius: 0 10px 10px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+  .event-card.main { border-left-color: #a07830; background: #fffdf5; }
+  .event-card.social { border-left-color: #7a9a6a; }
+  .event-card.activity { border-left-color: #8898b8; }
+  .event-card.depart { border-left-color: #c09080; background: #fffaf8; }
+  .event-badge { display: inline-block; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; margin-bottom: 0.5rem; font-family: Arial, sans-serif; }
+  .badge-ceremony { background: #faf3e0; color: #a07830; border: 1px solid #d4b96a; }
+  .badge-main { background: #fdf0d0; color: #7a5820; border: 1px solid #c9a84c; }
+  .badge-social { background: #f0f5ee; color: #4a7040; border: 1px solid #9aba8a; }
+  .badge-activity { background: #eef0f8; color: #4a5880; border: 1px solid #aab0cc; }
+  .badge-depart { background: #f8f0ee; color: #885040; border: 1px solid #c8a090; }
+  .event-name { font-size: 0.98rem; color: #1a1408; margin-bottom: 0.6rem; }
+  .event-meta { display: grid; grid-template-columns: 80px 1fr; gap: 0.3rem 0.75rem; font-size: 0.8rem; font-family: Arial, sans-serif; margin-top: 0.75rem; }
+  .meta-key { color: #b89040; }
+  .meta-val { color: #4a4030; }
+  .note-box { margin-top: 0.75rem; padding: 0.55rem 0.8rem; background: #faf8f0; border-radius: 4px; font-size: 0.78rem; color: #8a7850; font-family: Arial, sans-serif; border-left: 2px solid #d4b96a; }
+  .note-box.warn { background: #fffaf0; border-left-color: #c9a84c; color: #907030; }
+  .note-box.info { background: #f5f7ff; border-left-color: #8898b8; color: #5a6888; }
+
+  .ticket-row { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
+  .ticket-pip { width: 11px; height: 11px; border-radius: 50%; }
+  .ticket-used { background: #c9a84c; }
+  .ticket-open { background: #fff; border: 1.5px solid #d4b96a; }
+
+  .stops-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-top: 0.6rem; }
+  .stop-item { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; font-family: Arial, sans-serif; color: #5a5040; padding: 0.3rem 0.5rem; background: #faf8f3; border-radius: 4px; border: 1px solid #f0e8d4; }
+  .stop-dot { width: 6px; height: 6px; border-radius: 50%; background: #c9a84c; flex-shrink: 0; }
+  .stop-dot.food { background: #7a9a6a; }
+  .stop-dot.highlight { background: #a07830; }
+
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .note-item { background: #fff; border: 1px solid #e8dfc8; border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.8rem; font-family: Arial, sans-serif; }
+  .note-item .ni-label { color: #c9a84c; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .note-item .ni-val { color: #5a5040; }
+
+  .footer { text-align: center; padding: 2rem 0 1rem; margin-top: 3rem; }
+  .footer-rule { height: 1px; background: linear-gradient(to right, transparent, #c9a84c, transparent); margin-bottom: 1.2rem; }
+  .footer-text { font-size: 0.72rem; color: #b89040; font-family: Arial, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
+
+  @media (max-width: 540px) {
+    .crew-grid, .transport-card, .notes-grid { grid-template-columns: 1fr; }
+    .stops-grid { grid-template-columns: 1fr; }
+    .arrival-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<div class="page">
+  <div class="header">
+    <span class="corner tl">✦</span><span class="corner tr">✦</span>
+    <span class="corner bl">✦</span><span class="corner br">✦</span>
+    <div class="header-rule"></div>
+    <span class="cap-icon">🎓</span>
+    <h1>Tomme Denney</h1>
+    <div class="subtitle">MS Extended Reality · Human Computer Interaction</div>
+    <div class="meta">Northeastern University · April 26–29, 2026 · Boston, MA</div>
+    <div class="header-rule-thin"></div>
+  </div>
+
+  <div class="section-title">Our Crew</div>
+  <div class="crew-grid">
+    <div class="crew-card">
+      <h3>Tomme's Family</h3>
+      <div class="person"><div class="avatar">AD</div><div><div class="person-name">Andrea</div><div class="person-role">Mom</div></div></div>
+      <div class="person"><div class="avatar">TR</div><div><div class="person-name">Troy</div><div class="person-role">Dad</div></div></div>
+      <div class="person"><div class="avatar">CH</div><div><div class="person-name">Christine</div><div class="person-role">Grandma</div></div></div>
+      <div class="person"><div class="avatar">JS</div><div><div class="person-name">Jasmine</div><div class="person-role">Sister</div></div></div>
+      <div class="person"><div class="avatar">RY</div><div><div class="person-name">Ryan</div><div class="person-role">Brother</div></div></div>
+    </div>
+    <div class="crew-card">
+      <h3>Divine's Family</h3>
+      <div class="person"><div class="avatar">DV</div><div><div class="person-name">Divine</div><div class="person-role">Partner</div></div></div>
+      <div class="person"><div class="avatar">SK</div><div><div class="person-name">Sumiko</div><div class="person-role">Divine's Mom</div></div></div>
+      <div class="person"><div class="avatar">EB</div><div><div class="person-name">Eboney</div><div class="person-role">Divine's Sister</div></div></div>
+      <div class="person"><div class="avatar">MQ</div><div><div class="person-name">Marquise</div><div class="person-role">Eboney's Husband</div></div></div>
+      <div class="person"><div class="avatar">MN</div><div><div class="person-name">Monique</div><div class="person-role">Divine's Sister</div></div></div>
+      <div class="person"><div class="avatar">MK</div><div><div class="person-name">Michael</div><div class="person-role">Monique's Boyfriend</div></div></div>
+      <div class="person"><div class="avatar">AM</div><div><div class="person-name">Amare</div><div class="person-role maybe">Divine's Brother · Teen (TBD)</div></div></div>
+      <div class="person"><div class="avatar">AY</div><div><div class="person-name">Amiyah</div><div class="person-role maybe">Eboney's Daughter · Teen (TBD)</div></div></div>
+      <div class="person"><div class="avatar">ON</div><div><div class="person-name">Onyx</div><div class="person-role">Eboney & Marquise's Child · with parents</div></div></div>
+      <div class="person"><div class="avatar">AZ</div><div><div class="person-name">Ah'Zani</div><div class="person-role">Eboney & Marquise's Child · with parents</div></div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Getting Around</div>
+  <div class="transport-card">
+    <div class="transport-item"><div class="transport-icon">🚗</div><div class="transport-label">Tomme's Car</div><div class="transport-val">Seats 5 · best for south shore runs</div></div>
+    <div class="transport-item"><div class="transport-icon">🚇</div><div class="transport-label">MBTA</div><div class="transport-val">Best inside Boston · skip the parking</div></div>
+    <div class="transport-item"><div class="transport-icon">🔀</div><div class="transport-label">Split Travel</div><div class="transport-val">7 people total · mix car + T as needed</div></div>
+  </div>
+
+  <div class="section-title">Arrivals & Departures</div>
+  <div class="arrival-card">
+    <div class="arrival-row hdr"><div>Name</div><div>Arrives</div><div>Departs</div></div>
+    <div class="arrival-row"><div class="arrival-name">Jasmine, Troy, Christine</div><div class="arrival-in">Apr 28 · 10:00 AM (flight)</div><div class="arrival-out">May 1 · 9:45 AM takeoff</div></div>
+    <div class="arrival-row"><div class="arrival-name">Ryan, Andrea</div><div class="arrival-in">Apr 28 · morning (driving from Pittsburgh, leaving ~midnight Apr 27)</div><div class="arrival-out">Apr 30 · night</div></div>
+    <div class="arrival-row"><div class="arrival-name">Divine</div><div class="arrival-in">Apr 28 · night (from NYC — Columbia)</div><div class="arrival-out">Apr 29 confirmed · Apr 30–May 1 maybe</div></div>
+  </div>
+
+  <div class="section-title">Ceremony Schedule</div>
+
+  <div class="day-block">
+    <div class="day-header"><div class="day-label">Sunday</div><div class="day-date">April 26, 2026</div><div class="day-line"></div></div>
+    <div class="event-card">
+      <div class="event-badge badge-ceremony">Khoury Celebration</div>
+      <div class="event-name">Khoury College of Computer Sciences — Spring 2026 Celebration</div>
+      <div class="event-meta">
+        <div class="meta-key">Time</div><div class="meta-val">1:00 PM</div>
+        <div class="meta-key">Location</div><div class="meta-val">Leader Bank Pavilion · 290 Northern Ave, Boston, MA 02210</div>
+        <div class="meta-key">Attending</div><div class="meta-val">Sumiko · Eboney · Marquise</div>
+        <div class="meta-key">Tickets</div>
+        <div class="meta-val">4 total · 3 claimed · 1 remaining<div class="ticket-row"><div class="ticket-pip ticket-used"></div><div class="ticket-pip ticket-used"></div><div class="ticket-pip ticket-used"></div><div class="ticket-pip ticket-open"></div></div></div>
+      </div>
+      <div class="note-box warn">⚠ Registration required — claim guest tickets at denney.t@northeastern.edu</div>
+    </div>
+  </div>
+
+  <div class="day-block">
+    <div class="day-header"><div class="day-label">Tuesday</div><div class="day-date">April 28, 2026</div><div class="day-line"></div></div>
+    <div class="event-card">
+      <div class="event-badge badge-ceremony">Torch Scholars</div>
+      <div class="event-name">Torch Scholars Graduation Brunch</div>
+      <div class="event-meta">
+        <div class="meta-key">Time</div><div class="meta-val">10:00 AM – 12:30 PM</div>
+        <div class="meta-key">Location</div><div class="meta-val">Curry Student Center Ballroom · 360 Huntington Ave, Boston, MA 02115</div>
+        <div class="meta-key">Attending</div><div class="meta-val">Ryan · Troy · Christine · Andrea (maybe) · Jasmine (if arrived) · Divine (maybe) · Sumiko (maybe) · Eboney (maybe) · Marquise (maybe)</div>
+      </div>
+      <div class="note-box">Brunch included. Intimate Torch Scholars celebration.</div>
+    </div>
+    <div class="event-card">
+      <div class="event-badge badge-ceremony">JDOAAI</div>
+      <div class="event-name">John D. O'Bryant African American Institute Baccalaureate Ceremony</div>
+      <div class="event-meta">
+        <div class="meta-key">Time</div><div class="meta-val">4:00 PM</div>
+        <div class="meta-key">Location</div><div class="meta-val">Blackman Auditorium · Northeastern University</div>
+        <div class="meta-key">Attending</div><div class="meta-val">Jasmine · Ryan · Andrea · Troy · Christine · Sumiko · Eboney · Marquise · Divine (maybe)</div>
+      </div>
+      <div class="note-box">More details to follow from JDOAAI.</div>
+    </div>
+    <div class="event-card social">
+      <div class="event-badge badge-social">XR Celebration</div>
+      <div class="event-name">XR Grad Celebration</div>
+      <div class="event-meta">
+        <div class="meta-key">Time</div><div class="meta-val">6:00 PM – 9:00 PM</div>
+        <div class="meta-key">Attending</div><div class="meta-val">Everyone welcome!</div>
+      </div>
+      <div class="note-box">Inaugural MSXR cohort celebration — don't miss this one!</div>
+    </div>
+  </div>
+
+  <div class="day-block">
+    <div class="day-header"><div class="day-label">Wednesday</div><div class="day-date">April 29, 2026</div><div class="day-line"></div></div>
+    <div class="event-card main">
+      <div class="event-badge badge-main">⭐ Main Graduation</div>
+      <div class="event-name">Northeastern University Graduate Commencement at Fenway Park</div>
+      <div class="event-meta">
+        <div class="meta-key">Time</div><div class="meta-val">9:00 AM</div>
+        <div class="meta-key">Location</div><div class="meta-val">Fenway Park · Boston, MA</div>
+        <div class="meta-key">Attending</div><div class="meta-val">Andrea · Troy · Christine · Jasmine · Ryan · Divine</div>
+        <div class="meta-key">Tickets</div>
+        <div class="meta-val">6 total · fully booked<div class="ticket-row"><div class="ticket-pip ticket-used"></div><div class="ticket-pip ticket-used"></div><div class="ticket-pip ticket-used"></div><div class="ticket-pip ticket-used"></div><div class="ticket-pip ticket-used"></div><div class="ticket-pip ticket-used"></div></div></div>
+      </div>
+      <div class="note-box info">🚇 MBTA Green Line (Kenmore) strongly recommended — Fenway will be packed. Ticketing details coming via Northeastern email.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Activities & Outings</div>
+
+  <div class="day-block">
+    <div class="day-header"><div class="day-label">Wednesday</div><div class="day-date">April 29 — Post-Commencement Afternoon</div><div class="day-line"></div></div>
+    <div class="event-card activity">
+      <div class="event-badge badge-activity">City Tour</div>
+      <div class="event-name">Freedom Trail → Seaport</div>
+      <div class="stops-grid">
+        <div class="stop-item"><div class="stop-dot"></div>Freedom Trail walk</div>
+        <div class="stop-item"><div class="stop-dot"></div>Faneuil Hall</div>
+        <div class="stop-item"><div class="stop-dot"></div>Seaport District</div>
+      </div>
+    </div>
+    <div class="event-card social">
+      <div class="event-badge badge-social">Lunch</div>
+      <div class="event-name">Pho So 1 — Randolph ⭐</div>
+      <div class="event-meta"><div class="meta-key">Note</div><div class="meta-val">Tomme's favorite! Easy car trip south of the city.</div></div>
+    </div>
+  </div>
+
+  <div class="day-block">
+    <div class="day-header"><div class="day-label">Thursday</div><div class="day-date">April 30 — Ryan & Andrea's Last Day</div><div class="day-line"></div></div>
+    <div class="event-card activity">
+      <div class="event-badge badge-activity">City Tour</div>
+      <div class="event-name">Back Bay → Cambridge → Harvard</div>
+      <div class="stops-grid">
+        <div class="stop-item"><div class="stop-dot"></div>Northeastern Campus</div>
+        <div class="stop-item"><div class="stop-dot"></div>Newbury Street</div>
+        <div class="stop-item"><div class="stop-dot"></div>Prudential Center</div>
+        <div class="stop-item"><div class="stop-dot"></div>Copley Mall</div>
+        <div class="stop-item"><div class="stop-dot"></div>Boston Common</div>
+        <div class="stop-item"><div class="stop-dot"></div>Charles River Esplanade</div>
+        <div class="stop-item"><div class="stop-dot"></div>Harvard Bridge → MIT</div>
+        <div class="stop-item"><div class="stop-dot"></div>MIT Campus</div>
+        <div class="stop-item"><div class="stop-dot highlight"></div>Harvard Campus</div>
+        <div class="stop-item"><div class="stop-dot"></div>Cambridge (explore!)</div>
+      </div>
+      <div class="note-box">Harvard is a short walk or T stop from MIT — perfect to knock out in the same Cambridge swing.</div>
+    </div>
+    <div class="event-card social">
+      <div class="event-badge badge-social">Dinner</div>
+      <div class="event-name">The Smokeshop BBQ — Seaport</div>
+      <div class="event-meta"><div class="meta-key">Getting there</div><div class="meta-val">Uber or Red Line from Cambridge</div></div>
+    </div>
+    <div class="event-card activity">
+      <div class="event-badge badge-activity">If There's Time</div>
+      <div class="event-name">Bonus Options</div>
+      <div class="stops-grid">
+        <div class="stop-item"><div class="stop-dot"></div>More of Cambridge</div>
+        <div class="stop-item"><div class="stop-dot"></div>Chez Vous (roller skating)</div>
+        <div class="stop-item"><div class="stop-dot"></div>Carousel Family Fun Center</div>
+      </div>
+    </div>
+    <div class="event-card depart">
+      <div class="event-badge badge-depart">Departure</div>
+      <div class="event-name">Ryan & Andrea Head Home</div>
+      <div class="event-meta"><div class="meta-key">When</div><div class="meta-val">Night of April 30 · driving back to Pittsburgh</div></div>
+    </div>
+  </div>
+
+  <div class="day-block">
+    <div class="day-header"><div class="day-label">Friday</div><div class="day-date">May 1 — Final Day</div><div class="day-line"></div></div>
+    <div class="event-card depart">
+      <div class="event-badge badge-depart">Departure</div>
+      <div class="event-name">Jasmine, Troy & Christine Head Home</div>
+      <div class="event-meta"><div class="meta-key">Takeoff</div><div class="meta-val">9:45 AM — plan early breakfast + airport drop-off!</div></div>
+
+    </div>
+  </div>
+
+  <div class="section-title">General Notes</div>
+  <div class="notes-grid">
+    <div class="note-item"><div class="ni-label">Kids</div><div class="ni-val">Onyx & Ah'Zani attending with parents — confirm closer to date</div></div>
+    <div class="note-item"><div class="ni-label">Teens</div><div class="ni-val">Amare & Amiyah — TBD, included just in case</div></div>
+    <div class="note-item"><div class="ni-label">Fenway Tickets</div><div class="ni-val">6 spots · fully allocated · no room for additions</div></div>
+    <div class="note-item"><div class="ni-label">Khoury Tickets</div><div class="ni-val">Must be claimed via denney.t@northeastern.edu</div></div>
+    <div class="note-item"><div class="ni-label">Parking</div><div class="ni-val">Very limited near NU & Fenway — MBTA is the move Apr 28–29</div></div>
+    <div class="note-item"><div class="ni-label">Photos</div><div class="ni-val">Plan a group photo after each ceremony!</div></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-rule"></div>
+    <div class="footer-text">✦ &nbsp; Graduation · April 2026 · Boston, MA &nbsp; ✦</div>
+  </div>
+</div>
